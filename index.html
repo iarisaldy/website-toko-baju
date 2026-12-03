@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Sandang — Katalog Pakaian Modern & Daily Wear</title>
+  <meta name="description" content="Katalog lengkap pakaian modern Ruang Sandang: Kemeja, Kaos, Dress, Outerwear, serta Celana & Rok dengan pemesanan cepat via WhatsApp." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+          colors: {
+            canvas: '#FAF8F5',
+            stoneSoft: '#F3EFE9',
+            stoneBorder: '#E7E1D8',
+            ink: '#1F1D1A',
+            inkMuted: '#6B655E',
+            terracotta: {
+              DEFAULT: '#C2593F',
+              hover: '#A84830',
+              soft: '#FDF1ED',
+              border: '#F2CFC4',
+            },
+            navy: {
+              DEFAULT: '#22303F',
+              soft: '#EEF2F6',
+            },
+          },
+          boxShadow: {
+            card: '0 2px 12px -2px rgba(31, 29, 26, 0.05), 0 1px 3px rgba(31, 29, 26, 0.04)',
+            cardHover: '0 14px 30px -10px rgba(31, 29, 26, 0.12), 0 4px 10px -4px rgba(31, 29, 26, 0.06)',
+            drawer: '-12px 0 40px rgba(31, 29, 26, 0.16)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1F1D1A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hide scrollbar for horizontal pill filters on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth badge pop animation */
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    .animate-badge-pop {
+      animation: badgePop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Subtle product image zoom */
+    .product-card:hover .product-img {
+      transform: scale(1.045);
+    }
+
+    /* Drawer & modal transitions */
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-panel {
+      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-terracotta/15 selection:text-terracotta">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER / NAVIGASI                                                     -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-stoneBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-6">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-ink text-canvas flex items-center justify-center shadow-sm group-hover:bg-terracotta transition-colors">
+            <i data-lucide="shirt" class="w-5 h-5"></i>
+          </div>
+          <div class="leading-tight">
+            <span id="brand-name-header" class="block font-serif text-2xl tracking-tight text-ink">Ruang Sandang</span>
+            <span class="hidden sm:block text-[10px] uppercase tracking-[0.18em] text-inkMuted font-medium -mt-0.5">Daily Wear Catalog</span>
+          </div>
+        </a>
+
+        <!-- Desktop Search Input -->
+        <div class="hidden md:flex flex-1 max-w-md relative">
+          <i data-lucide="search" class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="search-input-desktop"
+            type="text"
+            placeholder="Cari model, kode, kategori, atau bahan (misal: linen, combed)..."
+            aria-label="Cari produk baju"
+            class="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-stoneBorder rounded-full text-ink placeholder:text-inkMuted/75 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 transition"
+          />
+          <button
+            id="search-clear-desktop"
+            type="button"
+            aria-label="Hapus pencarian"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-inkMuted hover:text-ink p-0.5 rounded-full"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Quick Nav & Cart -->
+        <div class="flex items-center gap-1.5 sm:gap-3">
+          <nav class="hidden lg:flex items-center gap-1 mr-1">
+            <a href="#katalog" class="px-3 py-2 text-sm font-medium text-inkMuted hover:text-ink rounded-lg hover:bg-stoneSoft/70 transition">
+              Katalog
+            </a>
+            <button
+              id="nav-promo-btn"
+              type="button"
+              class="px-3 py-2 text-sm font-medium text-terracotta hover:bg-terracotta-soft rounded-lg transition inline-flex items-center gap-1.5"
+            >
+              <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+              Promo
+            </button>
+            <button
+              id="nav-sizeguide-btn"
+              type="button"
+              class="px-3 py-2 text-sm font-medium text-inkMuted hover:text-ink rounded-lg hover:bg-stoneSoft/70 transition"
+            >
+              Panduan Ukuran
+            </button>
+          </nav>
+
+          <!-- Cart Trigger Button -->
+          <button
+            id="open-cart-btn"
+            type="button"
+            class="group relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-full bg-ink text-white hover:bg-terracotta transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30"
+            aria-label="Buka keranjang belanja"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span class="text-sm font-semibold hidden sm:inline">Keranjang</span>
+            <span
+              id="cart-badge"
+              class="min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta text-white text-[11px] font-bold inline-flex items-center justify-center ring-2 ring-ink group-hover:ring-terracotta transition"
+            >0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Row (Always accessible on mobile-first layout) -->
+      <div class="md:hidden pb-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="search-input-mobile"
+            type="text"
+            placeholder="Cari baju, kode model, atau bahan..."
+            aria-label="Cari produk baju"
+            class="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-stoneBorder rounded-full text-ink placeholder:text-inkMuted/75 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 transition"
+          />
+          <button
+            id="search-clear-mobile"
+            type="button"
+            aria-label="Hapus pencarian"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-inkMuted hover:text-ink p-0.5 rounded-full"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- BANNER RINGKAS                                                        -->
+  <!-- ===================================================================== -->
+  <section id="top" class="border-b border-stoneBorder bg-gradient-to-br from-[#F7F2EA] via-[#FAF8F5] to-[#F5EBE4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-stoneBorder text-xs font-medium text-inkMuted mb-3 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            Katalog Koleksi Terbaru · 18 Model Pilihan
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] text-ink tracking-tight">
+            Pakaian Harian yang Nyaman, <span class="italic text-terracotta">Rapi & Mudah Dipilih.</span>
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-inkMuted leading-relaxed">
+            Jelajahi seluruh koleksi Kemeja, Kaos, Dress, Outerwear, serta Celana &amp; Rok. Pilih ukuran dan warna favorit Anda, lalu selesaikan pesanan langsung melalui WhatsApp admin.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a
+            href="#katalog"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-hover transition shadow-sm"
+          >
+            Jelajahi Katalog
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+          <button
+            id="banner-promo-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-stoneBorder text-ink text-sm font-medium hover:border-terracotta hover:text-terracotta transition"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4 text-terracotta"></i>
+            Lihat Produk Promo
+          </button>
+          <button
+            id="banner-sizeguide-btn"
+            type="button"
+            class="lg:hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-stoneBorder text-inkMuted text-sm font-medium hover:text-ink transition"
+          >
+            <i data-lucide="ruler" class="w-4 h-4"></i>
+            Ukuran
+          </button>
+        </div>
+      </div>
+
+      <!-- Info Ringkas Pengiriman & Ukuran -->
+      <div class="mt-6 pt-5 border-t border-stoneBorder/80 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-white border border-stoneBorder flex items-center justify-center text-terracotta shrink-0">
+            <i data-lucide="truck" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-ink truncate">Pengiriman Cepat</p>
+            <p class="text-[11px] text-inkMuted truncate">Same-Day &amp; Reguler Se-Indonesia</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-white border border-stoneBorder flex items-center justify-center text-terracotta shrink-0">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-ink truncate">Tukar Ukuran 7 Hari</p>
+            <p class="text-[11px] text-inkMuted truncate">Garansi nyaman, hangtag utuh</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-white border border-stoneBorder flex items-center justify-center text-terracotta shrink-0">
+            <i data-lucide="ruler" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-ink truncate">Ukuran S – XXL &amp; All Size</p>
+            <p class="text-[11px] text-inkMuted truncate">Panduan LD lengkap di tiap produk</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-white border border-stoneBorder flex items-center justify-center text-emerald-700 shrink-0">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-ink truncate">Checkout WhatsApp</p>
+            <p class="text-[11px] text-inkMuted truncate">Format pesanan tersusun otomatis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- KATALOG SELURUH PRODUK BAJU (FOKUS UTAMA)                             -->
+  <!-- ===================================================================== -->
+  <main id="katalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+    <!-- Section Title & Live Counter -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-ink tracking-tight">Katalog Semua Produk</h2>
+        <p id="results-summary" class="text-sm text-inkMuted mt-0.5">Menampilkan 18 dari 18 produk baju</p>
+      </div>
+      <button
+        id="reset-filters-btn"
+        type="button"
+        class="hidden self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta hover:text-terracotta-hover bg-terracotta-soft px-3 py-1.5 rounded-full border border-terracotta-border transition"
+      >
+        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+        Reset Semua Filter
+      </button>
+    </div>
+
+    <!-- Filter & Sorting Controls Panel -->
+    <div class="bg-white border border-stoneBorder rounded-2xl p-3.5 sm:p-4 mb-6 shadow-card space-y-3.5">
+      <!-- Row 1: Category Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="category-tabs" role="tablist" aria-label="Filter kategori pakaian">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Row 2: Size, Stock, Promo Toggle & Sorting -->
+      <div class="pt-3 border-t border-stoneBorder/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Secondary Filters -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Size Filter -->
+          <div class="relative inline-flex items-center">
+            <label for="size-filter" class="sr-only">Filter ukuran</label>
+            <i data-lucide="ruler" class="w-3.5 h-3.5 text-inkMuted absolute left-3 pointer-events-none"></i>
+            <select
+              id="size-filter"
+              class="appearance-none pl-8 pr-8 py-2 text-xs sm:text-sm font-medium bg-stoneSoft/70 border border-stoneBorder rounded-xl text-ink focus:outline-none focus:border-terracotta cursor-pointer"
+            >
+              <option value="ALL">Semua Ukuran</option>
+              <option value="S">Ukuran S</option>
+              <option value="M">Ukuran M</option>
+              <option value="L">Ukuran L</option>
+              <option value="XL">Ukuran XL</option>
+              <option value="XXL">Ukuran XXL</option>
+              <option value="All Size">All Size</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-inkMuted absolute right-2.5 pointer-events-none"></i>
+          </div>
+
+          <!-- Stock Status Filter -->
+          <div class="relative inline-flex items-center">
+            <label for="stock-filter" class="sr-only">Filter status stok</label>
+            <i data-lucide="package-check" class="w-3.5 h-3.5 text-inkMuted absolute left-3 pointer-events-none"></i>
+            <select
+              id="stock-filter"
+              class="appearance-none pl-8 pr-8 py-2 text-xs sm:text-sm font-medium bg-stoneSoft/70 border border-stoneBorder rounded-xl text-ink focus:outline-none focus:border-terracotta cursor-pointer"
+            >
+              <option value="ALL">Semua Status Stok</option>
+              <option value="Ready Stock">Ready Stock</option>
+              <option value="Stok Menipis">Stok Menipis</option>
+              <option value="Pre-Order">Pre-Order</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-inkMuted absolute right-2.5 pointer-events-none"></i>
+          </div>
+
+          <!-- Promo Only Toggle -->
+          <button
+            id="promo-only-toggle"
+            type="button"
+            aria-pressed="false"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-stoneBorder bg-stoneSoft/70 text-ink hover:border-terracotta transition"
+          >
+            <i data-lucide="percent" class="w-3.5 h-3.5 text-terracotta"></i>
+            Sedang Promo
+          </button>
+        </div>
+
+        <!-- Sorting -->
+        <div class="flex items-center gap-2 self-start lg:self-auto">
+          <span class="text-xs font-medium text-inkMuted whitespace-nowrap">Urutkan:</span>
+          <div class="relative inline-flex items-center">
+            <label for="sort-select" class="sr-only">Urutkan produk</label>
+            <select
+              id="sort-select"
+              class="appearance-none pl-3.5 pr-8 py-2 text-xs sm:text-sm font-medium bg-white border border-stoneBorder rounded-xl text-ink focus:outline-none focus:border-terracotta cursor-pointer"
+            >
+              <option value="newest">Terbaru</option>
+              <option value="price-asc">Harga Terendah – Tertinggi</option>
+              <option value="price-desc">Harga Tertinggi – Terendah</option>
+              <option value="name-asc">Nama Produk A – Z</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-inkMuted absolute right-2.5 pointer-events-none"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6">
+      <!-- Product cards rendered by JS -->
+    </div>
+
+    <!-- Empty State (shown when filters return 0 items) -->
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-white border border-stoneBorder rounded-2xl">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-stoneSoft flex items-center justify-center text-inkMuted mb-4">
+        <i data-lucide="search-x" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-lg font-semibold text-ink">Produk tidak ditemukan</h3>
+      <p class="text-sm text-inkMuted mt-1 max-w-md mx-auto">
+        Coba ubah kata kunci pencarian atau sesuaikan filter kategori, ukuran, dan status stok yang dipilih.
+      </p>
+      <button
+        id="empty-reset-btn"
+        type="button"
+        class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-white text-sm font-semibold hover:bg-terracotta transition"
+      >
+        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        Tampilkan Semua Produk
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="mt-12 bg-ink text-canvas/90 border-t border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        <!-- Store Info -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-terracotta text-white flex items-center justify-center">
+              <i data-lucide="shirt" class="w-4 h-4"></i>
+            </div>
+            <span id="brand-name-footer" class="font-serif text-2xl text-white">Ruang Sandang</span>
+          </div>
+          <p class="text-sm text-canvas/70 leading-relaxed">
+            Butik pakaian kasual modern dengan fokus kenyamanan bahan alami, potongan rapi, dan warna netral hangat untuk pemakaian sehari-hari.
+          </p>
+          <div class="mt-4 space-y-2 text-sm text-canvas/80">
+            <p class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-terracotta shrink-0 mt-0.5"></i>
+              <span id="store-address">Jl. Kemang Raya No. 48, Jakarta Selatan</span>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-terracotta shrink-0"></i>
+              <span id="store-hours">Senin – Minggu, 09.00 – 21.00 WIB</span>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-terracotta shrink-0"></i>
+              <span id="store-phone">WhatsApp Admin: +62 812-3456-7890</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Shipping & Exchange Info -->
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white mb-3.5">Pengiriman &amp; Penukaran Ukuran</h3>
+          <ul class="space-y-2.5 text-sm text-canvas/75">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-terracotta shrink-0 mt-0.5"></i>
+              <span>Pengiriman setiap hari via JNE, J&amp;T, SiCepat, serta layanan Instant/Same-Day untuk area Jabodetabek (maks. konfirmasi pukul 15.00 WIB).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-terracotta shrink-0 mt-0.5"></i>
+              <span>Penukaran ukuran berlaku hingga <strong>7 hari</strong> setelah barang diterima dengan syarat produk belum dicuci dan hangtag masih terpasang.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-terracotta shrink-0 mt-0.5"></i>
+              <span>Item bertanda <strong>Pre-Order</strong> diproduksi sesuai antrean dengan estimasi 4–7 hari kerja.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Prototype Disclaimer -->
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white mb-3.5">Catatan Prototype</h3>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-sm text-canvas/80 leading-relaxed space-y-2">
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 uppercase tracking-wide">
+              <i data-lucide="info" class="w-3.5 h-3.5"></i>
+              Tampilan Awal / Diskusi Alur Sistem
+            </div>
+            <p>
+              Halaman ini adalah <strong>contoh prototype awal</strong> website katalog toko baju untuk memudahkan diskusi alur belanja (pencarian, filter, detail varian, keranjang, dan checkout WhatsApp).
+            </p>
+            <p class="text-xs text-canvas/60">
+              Nama toko, foto asli produk, daftar harga, stok real-time, nomor WhatsApp admin, serta integrasi pembayaran/ongkir dapat disesuaikan pada tahap pengembangan berikutnya.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-canvas/55">
+        <p>&copy; <span id="footer-year">2026</span> Ruang Sandang. Prototype Katalog Fashion.</p>
+        <p>Dibuat untuk review UI/UX &amp; alur pemesanan toko baju.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DETAIL PRODUK                                                   -->
+  <!-- ===================================================================== -->
+  <div
+    id="product-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-product-title"
+  >
+    <!-- Backdrop -->
+    <div id="product-modal-backdrop" class="fixed inset-0 bg-ink/55 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Card -->
+    <div class="modal-panel relative z-10 bg-white w-full max-w-4xl max-h-[92vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-stoneBorder">
+      <!-- Close Button -->
+      <button
+        id="close-product-modal"
+        type="button"
+        aria-label="Tutup detail produk"
+        class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-ink hover:text-white text-ink border border-stoneBorder shadow-sm flex items-center justify-center transition"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Scrollable Content -->
+      <div class="overflow-y-auto grid grid-cols-1 md:grid-cols-12">
+        <!-- Left: Product Image -->
+        <div class="md:col-span-5 bg-stoneSoft relative flex flex-col">
+          <div class="aspect-[4/5] md:aspect-auto md:h-full w-full relative overflow-hidden">
+            <img id="modal-image" src="" alt="" class="w-full h-full object-cover" />
+            <!-- Badges on image -->
+            <div id="modal-badges" class="absolute top-4 left-4 flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Right: Product Details & Variant Selection -->
+        <div class="md:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <!-- Category & Code -->
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span id="modal-category" class="px-2.5 py-1 rounded-full bg-stoneSoft text-ink font-semibold"></span>
+              <span id="modal-code" class="font-mono text-inkMuted"></span>
+              <span class="text-stoneBorder">•</span>
+              <span id="modal-stock-info" class="font-medium"></span>
+            </div>
+
+            <!-- Title & Price -->
+            <div>
+              <h3 id="modal-product-title" class="text-xl sm:text-2xl font-bold text-ink leading-snug"></h3>
+              <div class="mt-2 flex flex-wrap items-baseline gap-2.5">
+                <span id="modal-price" class="text-2xl font-bold text-terracotta"></span>
+                <span id="modal-original-price" class="hidden text-sm text-inkMuted line-through"></span>
+                <span id="modal-savings-badge" class="hidden text-xs font-semibold px-2 py-0.5 rounded-full bg-terracotta-soft text-terracotta"></span>
+              </div>
+            </div>
+
+            <!-- Fabric & Cutting Spec Cards -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-xl bg-canvas border border-stoneBorder">
+                <span class="block text-[11px] uppercase tracking-wider text-inkMuted font-medium">Bahan / Kain</span>
+                <span id="modal-fabric" class="block text-sm font-semibold text-ink mt-0.5"></span>
+              </div>
+              <div class="p-3 rounded-xl bg-canvas border border-stoneBorder">
+                <span class="block text-[11px] uppercase tracking-wider text-inkMuted font-medium">Potongan (Cutting)</span>
+                <span id="modal-cutting" class="block text-sm font-semibold text-ink mt-0.5"></span>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <p id="modal-description" class="text-sm text-inkMuted leading-relaxed"></p>
+
+            <!-- Color Selector -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-inkMuted">Pilih Warna</span>
+                <span id="modal-selected-color-label" class="text-xs font-semibold text-ink"></span>
+              </div>
+              <div id="modal-color-options" class="flex flex-wrap gap-2.5"></div>
+            </div>
+
+            <!-- Size Selector -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-inkMuted">Pilih Ukuran</span>
+                <button
+                  id="modal-toggle-sizechart"
+                  type="button"
+                  class="inline-flex items-center gap-1 text-xs font-semibold text-terracotta hover:underline"
+                >
+                  <i data-lucide="ruler" class="w-3.5 h-3.5"></i>
+                  Panduan Ukuran
+                </button>
+              </div>
+              <div id="modal-size-options" class="flex flex-wrap gap-2"></div>
+
+              <!-- Collapsible Size Chart inside Modal -->
+              <div id="modal-sizechart-box" class="hidden mt-3 p-3.5 rounded-xl bg-canvas border border-stoneBorder text-xs">
+                <div class="flex items-center justify-between mb-2">
+                  <span id="modal-sizechart-title" class="font-semibold text-ink">Estimasi Panduan Ukuran (cm)</span>
+                  <span class="text-[11px] text-inkMuted">Toleransi ±1–2 cm</span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead id="modal-sizechart-head" class="text-[11px] text-inkMuted border-b border-stoneBorder"></thead>
+                    <tbody id="modal-sizechart-body" class="divide-y divide-stoneBorder/60 text-ink"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Bar: Quantity + Add to Cart -->
+          <div class="pt-4 border-t border-stoneBorder flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <!-- Qty Stepper -->
+            <div class="inline-flex items-center justify-between sm:justify-center border border-stoneBorder rounded-full bg-canvas px-1.5 py-1">
+              <button
+                id="modal-qty-minus"
+                type="button"
+                aria-label="Kurangi jumlah"
+                class="w-8 h-8 rounded-full hover:bg-white text-ink flex items-center justify-center transition"
+              >
+                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+              </button>
+              <span id="modal-qty-value" class="w-10 text-center text-sm font-bold text-ink">1</span>
+              <button
+                id="modal-qty-plus"
+                type="button"
+                aria-label="Tambah jumlah"
+                class="w-8 h-8 rounded-full hover:bg-white text-ink flex items-center justify-center transition"
+              >
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Add to Cart CTA -->
+            <button
+              id="modal-add-to-cart"
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-hover transition shadow-sm"
+            >
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PANDUAN UKURAN UMUM                                             -->
+  <!-- ===================================================================== -->
+  <div
+    id="sizeguide-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sizeguide-title"
+  >
+    <div id="sizeguide-backdrop" class="fixed inset-0 bg-ink/55 backdrop-blur-sm"></div>
+    <div class="relative z-10 bg-white w-full max-w-2xl max-h-[88vh] rounded-3xl shadow-2xl border border-stoneBorder overflow-hidden flex flex-col">
+      <div class="px-6 py-4 border-b border-stoneBorder flex items-center justify-between">
+        <div>
+          <h3 id="sizeguide-title" class="text-lg font-bold text-ink">Panduan Ukuran Ruang Sandang</h3>
+          <p class="text-xs text-inkMuted">Referensi ukuran dalam sentimeter (cm) dengan toleransi jahit ±1–2 cm.</p>
+        </div>
+        <button
+          id="close-sizeguide-modal"
+          type="button"
+          aria-label="Tutup panduan ukuran"
+          class="w-8 h-8 rounded-full hover:bg-stoneSoft text-inkMuted hover:text-ink flex items-center justify-center transition"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5 text-sm">
+        <div>
+          <h4 class="font-semibold text-ink mb-2 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            Atasan (Kemeja, Kaos &amp; Outerwear)
+          </h4>
+          <div class="overflow-x-auto rounded-xl border border-stoneBorder">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-stoneSoft text-inkMuted">
+                <tr>
+                  <th class="px-3.5 py-2.5 font-semibold">Ukuran</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Lingkar Dada</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Panjang Baju</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Estimasi BB</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stoneBorder">
+                <tr><td class="px-3.5 py-2 font-semibold">S</td><td class="px-3.5 py-2">96–100 cm</td><td class="px-3.5 py-2">67 cm</td><td class="px-3.5 py-2">45–55 kg</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold">M</td><td class="px-3.5 py-2">102–106 cm</td><td class="px-3.5 py-2">70 cm</td><td class="px-3.5 py-2">55–65 kg</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold">L</td><td class="px-3.5 py-2">108–112 cm</td><td class="px-3.5 py-2">72 cm</td><td class="px-3.5 py-2">65–75 kg</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold">XL</td><td class="px-3.5 py-2">114–118 cm</td><td class="px-3.5 py-2">74 cm</td><td class="px-3.5 py-2">75–85 kg</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold">XXL</td><td class="px-3.5 py-2">120–124 cm</td><td class="px-3.5 py-2">76 cm</td><td class="px-3.5 py-2">85–98 kg</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold">All Size</td><td class="px-3.5 py-2">104–114 cm</td><td class="px-3.5 py-2">68–72 cm</td><td class="px-3.5 py-2">50–78 kg</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-ink mb-2 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            Dress &amp; Bawahan (Celana / Rok)
+          </h4>
+          <div class="overflow-x-auto rounded-xl border border-stoneBorder">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-stoneSoft text-inkMuted">
+                <tr>
+                  <th class="px-3.5 py-2.5 font-semibold">Ukuran</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Lingkar Pinggang</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Lingkar Pinggul</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Panjang Dress / Bawahan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stoneBorder">
+                <tr><td class="px-3.5 py-2 font-semibold">S</td><td class="px-3.5 py-2">66–72 cm</td><td class="px-3.5 py-2">94 cm</td><td class="px-3.5 py-2">118 cm / 95 cm</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold">M</td><td class="px-3.5 py-2">72–78 cm</td><td class="px-3.5 py-2">100 cm</td><td class="px-3.5 py-2">120 cm / 97 cm</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold">L</td><td class="px-3.5 py-2">78–84 cm</td><td class="px-3.5 py-2">106 cm</td><td class="px-3.5 py-2">122 cm / 99 cm</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold">XL</td><td class="px-3.5 py-2">84–92 cm</td><td class="px-3.5 py-2">112 cm</td><td class="px-3.5 py-2">124 cm / 101 cm</td></tr>
+                <tr><td class="px-3.5 py-2 font-semibold">All Size</td><td class="px-3.5 py-2">68–96 cm (karet)</td><td class="px-3.5 py-2">108 cm</td><td class="px-3.5 py-2">120 cm / 96 cm</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="text-xs text-inkMuted bg-canvas p-3.5 rounded-xl border border-stoneBorder">
+          Tip: Jika ragu di antara dua ukuran atau menyukai potongan lebih longgar, kami menyarankan memilih satu ukuran lebih besar. Layanan tukar ukuran berlaku hingga 7 hari.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- KERANJANG BELANJA (SLIDE-OVER CART) & CHECKOUT WHATSAPP               -->
+  <!-- ===================================================================== -->
+  <div
+    id="cart-drawer"
+    class="fixed inset-0 z-50 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+  >
+    <!-- Backdrop -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-ink/45 backdrop-blur-sm transition-opacity opacity-0"></div>
+
+    <!-- Drawer Panel -->
+    <aside
+      id="cart-panel"
+      class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-drawer flex flex-col translate-x-full"
+    >
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-stoneBorder flex items-center justify-between bg-canvas/60">
+        <div class="flex items-center gap-2.5">
+          <h3 id="cart-drawer-title" class="text-lg font-bold text-ink">Keranjang Belanja</h3>
+          <span id="cart-header-count" class="px-2 py-0.5 rounded-full bg-stoneSoft text-ink text-xs font-semibold">0 item</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button
+            id="clear-cart-btn"
+            type="button"
+            class="hidden text-xs font-medium text-inkMuted hover:text-red-600 px-2.5 py-1.5 rounded-lg hover:bg-red-50 transition"
+          >
+            Kosongkan
+          </button>
+          <button
+            id="close-cart-btn"
+            type="button"
+            aria-label="Tutup keranjang"
+            class="w-9 h-9 rounded-full hover:bg-stoneSoft text-inkMuted hover:text-ink flex items-center justify-center transition"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer Body (Scrollable Cart Items) -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto px-5 py-4 space-y-3.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Drawer Footer (Summary + WhatsApp Checkout) -->
+      <div id="cart-footer" class="hidden border-t border-stoneBorder bg-canvas px-5 py-4 space-y-3.5">
+        <!-- Optional Customer Info for cleaner WA message -->
+        <details class="group bg-white border border-stoneBorder rounded-xl px-3.5 py-2.5">
+          <summary class="text-xs font-semibold text-ink cursor-pointer flex items-center justify-between list-none">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="user-round" class="w-3.5 h-3.5 text-terracotta"></i>
+              Info Pemesan &amp; Catatan (Opsional)
+            </span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-inkMuted group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <div class="mt-2.5 space-y-2">
+            <input
+              id="checkout-customer-name"
+              type="text"
+              placeholder="Nama Anda (misal: Dina)"
+              class="w-full px-3 py-2 text-xs bg-canvas border border-stoneBorder rounded-lg focus:outline-none focus:border-terracotta"
+            />
+            <input
+              id="checkout-customer-note"
+              type="text"
+              placeholder="Catatan / kota pengiriman (misal: Kirim ke Bandung)"
+              class="w-full px-3 py-2 text-xs bg-canvas border border-stoneBorder rounded-lg focus:outline-none focus:border-terracotta"
+            />
+          </div>
+        </details>
+
+        <!-- Price Breakdown -->
+        <div class="space-y-1.5 text-sm">
+          <div id="cart-savings-row" class="hidden flex items-center justify-between text-xs text-emerald-700 font-medium">
+            <span>Total Hemat Promo</span>
+            <span id="cart-savings-amount">- Rp 0</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-inkMuted font-medium">Total Estimasi</span>
+            <span id="cart-total-price" class="text-xl font-bold text-ink">Rp 0</span>
+          </div>
+          <p class="text-[11px] text-inkMuted">*Belum termasuk ongkos kirim (dikonfirmasi admin via WA).</p>
+        </div>
+
+        <!-- Checkout Buttons -->
+        <div class="space-y-2">
+          <button
+            id="checkout-wa-btn"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#1F8A4C] hover:bg-[#18733E] text-white text-sm font-semibold shadow-sm transition"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Pesan via WhatsApp
+          </button>
+          <button
+            id="copy-order-btn"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white border border-stoneBorder hover:border-ink text-xs font-semibold text-inkMuted hover:text-ink transition"
+          >
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            Salin Format Pesanan
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div
+    id="toast-container"
+    class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex flex-col gap-2 pointer-events-none"
+    aria-live="polite"
+  ></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI TOKO (Mudah disesuaikan saat diskusi)
+    // =========================================================================
+    const STORE_CONFIG = {
+      name: 'Ruang Sandang',
+      whatsappNumber: '6281234567890', // Format internasional tanpa tanda +
+      whatsappDisplay: '+62 812-3456-7890',
+      address: 'Jl. Kemang Raya No. 48, Jakarta Selatan',
+      hours: 'Senin – Minggu, 09.00 – 21.00 WIB',
+    };
+
+    // =========================================================================
+    // 2. DATA PANDUAN UKURAN PER TIPE PAKAIAN
+    // =========================================================================
+    const SIZE_CHARTS = {
+      top: {
+        title: 'Panduan Ukuran Atasan (cm)',
+        headers: ['Size', 'Lingkar Dada', 'Panjang', 'Est. BB'],
+        rows: [
+          ['S', '98', '67', '45–55 kg'],
+          ['M', '104', '70', '55–65 kg'],
+          ['L', '110', '72', '65–75 kg'],
+          ['XL', '116', '74', '75–85 kg'],
+          ['XXL', '122', '76', '85–98 kg'],
+        ],
+      },
+      dress: {
+        title: 'Panduan Ukuran Dress (cm)',
+        headers: ['Size', 'Lingkar Dada', 'Pinggang', 'Panjang'],
+        rows: [
+          ['S', '94', '74', '118'],
+          ['M', '100', '80', '120'],
+          ['L', '106', '86', '122'],
+          ['XL', '112', '92', '124'],
+          ['All Size', '106', '68–96', '120'],
+        ],
+      },
+      outerwear: {
+        title: 'Panduan Ukuran Outerwear (cm)',
+        headers: ['Size', 'Lingkar Dada', 'Panjang', 'Lengan'],
+        rows: [
+          ['S', '104', '65', '58'],
+          ['M', '110', '68', '60'],
+          ['L', '116', '70', '61'],
+          ['XL', '122', '72', '63'],
+          ['All Size', '114', '66', '59'],
+        ],
+      },
+      bottom: {
+        title: 'Panduan Ukuran Celana & Rok (cm)',
+        headers: ['Size', 'Pinggang', 'Pinggul', 'Panjang'],
+        rows: [
+          ['S', '66–72', '94', '95'],
+          ['M', '72–78', '100', '97'],
+          ['L', '78–84', '106', '99'],
+          ['XL', '84–92', '112', '101'],
+          ['XXL', '92–100', '118', '102'],
+          ['All Size', '66–96', '108', '96'],
+        ],
+      },
+    };
+
+    // =========================================================================
+    // 3. DATA KATALOG PRODUK BAJU (18 ITEM BERAGAM)
+    // =========================================================================
+    const PRODUCTS = [
+      // --- KEMEJA (4) ---
+      {
+        id: 'p1',
+        code: 'RS-KMJ-01',
+        name: 'Kemeja Linen Santai Aruna',
+        category: 'Kemeja',
+        fabric: 'Linen Rami 100%',
+        cutting: 'Relaxed Fit',
+        price: 249000,
+        originalPrice: 299000,
+        stockStatus: 'Ready Stock',
+        stockNote: 'Tersisa 18 pcs',
+        newestOrder: 18,
+        sizes: ['S', 'M', 'L', 'XL'],
+        colors: [
+          { name: 'Putih Gading', hex: '#F3EFE6' },
+          { name: 'Terracotta', hex: '#C2593F' },
+          { name: 'Sage', hex: '#8FA18E' },
+        ],
+        image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80',
+        description: 'Kemeja linen rami yang ringan, adem, dan menyerap keringat dengan baik. Cocok dipakai santai maupun semi-formal dengan detail kancing mutiara doff dan saku dada minimalis.',
+        sizeGuideType: 'top',
+      },
+      {
+        id: 'p2',
+        code: 'RS-KMJ-02',
+        name: 'Kemeja Oxford Lengan Panjang Senja',
+        category: 'Kemeja',
+        fabric: 'Katun Oxford 180gsm',
+        cutting: 'Regular Fit',
+        price: 229000,
+        originalPrice: null,
+        stockStatus: 'Ready Stock',
+        stockNote: 'Tersisa 14 pcs',
+        newestOrder: 15,
+        sizes: ['M', 'L', 'XL', 'XXL'],
+        colors: [
+          { name: 'Navy', hex: '#22303F' },
+          { name: 'Biru Langit', hex: '#A9C3D9' },
+          { name: 'Putih Bersih', hex: '#F9F9F7' },
+        ],
+        image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80',
+        description: 'Kemeja kerja klasik dari katun oxford bertekstur halus yang tidak mudah kusut. Dilengkapi kerah button-down rapi untuk tampilan smart casual sepanjang hari.',
+        sizeGuideType: 'top',
+      },
+      {
+        id: 'p3',
+        code: 'RS-KMJ-03',
+        name: 'Kemeja Oversize Poplin Nala',
+        category: 'Kemeja',
+        fabric: 'Katun Poplin Stretch',
+        cutting: 'Oversized Fit',
+        price: 215000,
+        originalPrice: 259000,
+        stockStatus: 'Stok Menipis',
+        stockNote: 'Tersisa 3 pcs',
+        newestOrder: 17,
+        sizes: ['S', 'M', 'L'],
+        colors: [
+          { name: 'Sand', hex: '#D8C8B4' },
+          { name: 'Hitam', hex: '#252422' },
+          { name: 'Olive', hex: '#5D664E' },
+        ],
+        image: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80',
+        description: 'Potongan bahu turun (drop shoulder) yang modern dan mudah dipadukan sebagai atasan tunggal atau outer ringan. Kain poplin terasa lembut dan jatuh rapi.',
+        sizeGuideType: 'top',
+      },
+      {
+        id: 'p4',
+        code: 'RS-KMJ-04',
+        name: 'Kemeja Kerah Shanghai Tenun Halus',
+        category: 'Kemeja',
+        fabric: 'Katun Slub Textured',
+        cutting: 'Tailored Regular',
+        price: 265000,
+        originalPrice: null,
+        stockStatus: 'Pre-Order',
+        stockNote: 'Estimasi PO 5–7 hari kerja',
+        newestOrder: 12,
+        sizes: ['S', 'M', 'L', 'XL'],
+        colors: [
+          { name: 'Broken White', hex: '#EFECE5' },
+          { name: 'Cokelat Kopi', hex: '#5B4336' },
+        ],
+        image: 'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=800&q=80',
+        description: 'Kemeja kerah mandarin minimalis dengan tekstur serat katun slub yang elegan. Pilihan tepat untuk acara santai keluarga hingga pertemuan kasual.',
+        sizeGuideType: 'top',
+      },
+
+      // --- KAOS (4) ---
+      {
+        id: 'p5',
+        code: 'RS-KOS-01',
+        name: 'Kaos Basic Heavyweight Sora',
+        category: 'Kaos',
+        fabric: 'Katun Combed 20s',
+        cutting: 'Boxy Relaxed',
+        price: 129000,
+        originalPrice: 159000,
+        stockStatus: 'Ready Stock',
+        stockNote: 'Tersisa 26 pcs',
+        newestOrder: 16,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        colors: [
+          { name: 'Charcoal', hex: '#343330' },
+          { name: 'Terracotta', hex: '#C2593F' },
+          { name: 'Oat', hex: '#E1D6C4' },
+          { name: 'Putih', hex: '#F8F8F6' },
+        ],
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
+        description: 'Kaos esensial bergramasi tebal namun tetap adem. Rib kerah kokoh anti-melar dengan siluet boxy modern yang langsung membuat tampilan kasual terlihat rapi.',
+        sizeGuideType: 'top',
+      },
+      {
+        id: 'p6',
+        code: 'RS-KOS-02',
+        name: 'Kaos Daily Combed Karsa',
+        category: 'Kaos',
+        fabric: 'Katun Combed 24s',
+        cutting: 'Regular Fit',
+        price: 99000,
+        originalPrice: null,
+        stockStatus: 'Ready Stock',
+        stockNote: 'Tersisa 32 pcs',
+        newestOrder: 9,
+        sizes: ['S', 'M', 'L', 'XL'],
+        colors: [
+          { name: 'Navy', hex: '#22303F' },
+          { name: 'Abu Misty', hex: '#B9B7B3' },
+          { name: 'Hitam', hex: '#1F1E1D' },
+        ],
+        image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80',
+        description: 'Kaos harian andalan berbahan katun combed 24s yang sangat lembut di kulit, ringan, dan ideal untuk cuaca tropis Indonesia.',
+        sizeGuideType: 'top',
+      },
+      {
+        id: 'p7',
+        code: 'RS-KOS-03',
+        name: 'Kaos Garis Breton Lengan 3/4',
+        category: 'Kaos',
+        fabric: 'Katun Combed 30s',
+        cutting: 'Relaxed Fit',
+        price: 145000,
+        originalPrice: null,
+        stockStatus: 'Stok Menipis',
+        stockNote: 'Tersisa 4 pcs',
+        newestOrder: 11,
+        sizes: ['S', 'M', 'L'],
+        colors: [
+          { name: 'Navy Stripe', hex: '#26384F' },
+          { name: 'Espresso Stripe', hex: '#4E3B31' },
+        ],
+        image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80',
+        description: 'Motif garis timeless bergaya kasual Eropa dengan lengan 3/4 yang nyaman. Mudah dipadukan bersama celana kulot maupun denim favorit.',
+        sizeGuideType: 'top',
+      },
+      {
+        id: 'p8',
+        code: 'RS-KOS-04',
+        name: 'Kaos Kerah Polo Knit Waffle',
+        category: 'Kaos',
+        fabric: 'Knit Waffle Cotton',
+        cutting: 'Smart Casual Fit',
+        price: 189000,
+        originalPrice: 225000,
+        stockStatus: 'Ready Stock',
+        stockNote: 'Tersisa 11 pcs',
+        newestOrder: 14,
+        sizes: ['M', 'L', 'XL'],
+        colors: [
+          { name: 'Cream', hex: '#ECE4D4' },
+          { name: 'Forest', hex: '#2F473B' },
+          { name: 'Hitam', hex: '#222222' },
+        ],
+        image: 'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=800&q=80',
+        description: 'Polo shirt dengan tekstur rajut waffle yang breathable dan jatuh elegan. Memberikan kesan rapi tanpa terasa kaku seperti kemeja formal.',
+        sizeGuideType: 'top',
+      },
+
+      // --- DRESS (4) ---
+      {
+        id: 'p9',
+        code: 'RS-DRS-01',
+        name: 'Midi Dress Rayon Twill Kirana',
+        category: 'Dress',
+        fabric: 'Rayon Twill Premium',
+        cutting: 'A-Line Flowy',
+        price: 289000,
+        originalPrice: 349000,
+        stockStatus: 'Ready Stock',
+        stockNote: 'Tersisa 12 pcs',
+        newestOrder: 18,
+        sizes: ['S', 'M', 'L', 'XL'],
+        colors: [
+          { name: 'Terracotta', hex: '#C2593F' },
+          { name: 'Olive', hex: '#636E51' },
+          { name: 'Hitam', hex: '#242424' },
+        ],
+        image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
+        description: 'Midi dress dengan jatuhan kain rayon twill yang sejuk dan anggun. Dilengkapi saku samping tersembunyi serta tali pinggang lepas-pasang untuk siluet ramping.',
+        sizeGuideType: 'dress',
+      },
+      {
+        id: 'p10',
+        code: 'RS-DRS-02',
+        name: 'Shirt Dress Linen Kancing Depan',
+        category: 'Dress',
+        fabric: 'Linen Cotton Blend',
+        cutting: 'Straight Relaxed',
+        price: 319000,
+        originalPrice: null,
+        stockStatus: 'Ready Stock',
+        stockNote: 'Tersisa 9 pcs',
+        newestOrder: 13,
+        sizes: ['All Size'],
+        colors: [
+          { name: 'Oat Beige', hex: '#DDD2C0' },
+          { name: 'Putih Gading', hex: '#F5F1E8' },
+          { name: 'Navy', hex: '#233345' },
+        ],
+        image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80',
+        description: 'Shirt dress serbaguna dengan kancing penuh dari atas ke bawah (busui friendly). Dapat dikenakan sebagai dress kasual maupun outer panjang.',
+        sizeGuideType: 'dress',
+      },
+      {
+        id: 'p11',
+        code: 'RS-DRS-03',
+        name: 'Maxi Dress Crinkle Airflow Kinanti',
+        category: 'Dress',
+        fabric: 'Crinkle Airflow',
+        cutting: 'Loose Tiered',
+        price: 275000,
+        originalPrice: null,
+        stockStatus: 'Stok Menipis',
+        stockNote: 'Tersisa 2 pcs',
+        newestOrder: 10,
+        sizes: ['S', 'M', 'L'],
+        colors: [
+          { name: 'Dusty Rose', hex: '#C9968B' },
+          { name: 'Sage', hex: '#8FA18E' },
+          { name: 'Mocca', hex: '#9A7B69' },
+        ],
+        image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80',
+        description: 'Maxi dress anti-kusut berbahan crinkle airflow yang sangat praktis dibawa bepergian. Potongan bertingkat lembut memberikan gerak yang leluasa.',
+        sizeGuideType: 'dress',
+      },
+      {
+        id: 'p12',
+        code: 'RS-DRS-04',
+        name: 'Dress Knit Ribbed Lengan Panjang',
+        category: 'Dress',
+        fabric: 'Premium Ribbed Knit',
+        cutting: 'Semi-Fitted',
+        price: 329000,
+        originalPrice: null,
+        stockStatus: 'Pre-Order',
+        stockNote: 'Estimasi PO 5–7 hari kerja',
+        newestOrder: 8,
+        sizes: ['All Size'],
+        colors: [
+          { name: 'Taupe', hex: '#8E7F72' },
+          { name: 'Hitam', hex: '#202020' },
+        ],
+        image: 'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=80',
+        description: 'Dress rajut halus bertekstur garis vertikal yang memberi efek jenjang. Lentur mengikuti bentuk tubuh namun tetap sopan dan tidak menerawang.',
+        sizeGuideType: 'dress',
+      },
+
+      // --- OUTERWEAR (3) ---
+      {
+        id: 'p13',
+        code: 'RS-OUT-01',
+        name: 'Jaket Chore Canvas Utility Bima',
+        category: 'Outerwear',
+        fabric: 'Katun Kanvas 10oz',
+        cutting: 'Boxy Utility',
+        price: 369000,
+        originalPrice: 429000,
+        stockStatus: 'Ready Stock',
+        stockNote: 'Tersisa 8 pcs',
+        newestOrder: 16,
+        sizes: ['M', 'L', 'XL'],
+        colors: [
+          { name: 'Khaki', hex: '#B8A382' },
+          { name: 'Navy', hex: '#22303F' },
+          { name: 'Olive', hex: '#515B44' },
+        ],
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80',
+        description: 'Jaket kerja bergaya timeless dari katun kanvas lembut yang telah melalui proses garment-wash. Memiliki tiga saku depan fungsional dan jahitan ganda yang kuat.',
+        sizeGuideType: 'outerwear',
+      },
+      {
+        id: 'p14',
+        code: 'RS-OUT-02',
+        name: 'Cardigan Knit Lembut Loka',
+        category: 'Outerwear',
+        fabric: 'Cotton Acrylic Knit',
+        cutting: 'Drop Shoulder',
+        price: 259000,
+        originalPrice: null,
+        stockStatus: 'Ready Stock',
+        stockNote: 'Tersisa 15 pcs',
+        newestOrder: 13,
+        sizes: ['All Size'],
+        colors: [
+          { name: 'Cream', hex: '#EFE8DC' },
+          { name: 'Karamel', hex: '#A5694F' },
+          { name: 'Abu Muda', hex: '#C4C1BC' },
+        ],
+        image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80',
+        description: 'Cardigan rajut hangat yang tidak gatal di kulit dengan kancing kayu natural. Sempurna sebagai luaran ruang ber-AC atau dipadukan dengan kaos polos.',
+        sizeGuideType: 'outerwear',
+      },
+      {
+        id: 'p15',
+        code: 'RS-OUT-03',
+        name: 'Blazer Linen Santai Semi-Formal',
+        category: 'Outerwear',
+        fabric: 'Linen Viscose Blend',
+        cutting: 'Relaxed Tailored',
+        price: 399000,
+        originalPrice: null,
+        stockStatus: 'Stok Menipis',
+        stockNote: 'Tersisa 3 pcs',
+        newestOrder: 7,
+        sizes: ['S', 'M', 'L', 'XL'],
+        colors: [
+          { name: 'Sand', hex: '#D7C9B8' },
+          { name: 'Charcoal', hex: '#3A3A3A' },
+          { name: 'Navy', hex: '#22303F' },
+        ],
+        image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80',
+        description: 'Blazer potongan santai tanpa bantalan bahu kaku sehingga nyaman dipakai seharian. Dilengkapi furing tipis di bagian badan depan untuk struktur tetap rapi.',
+        sizeGuideType: 'outerwear',
+      },
+
+      // --- CELANA & ROK (3) ---
+      {
+        id: 'p16',
+        code: 'RS-BTM-01',
+        name: 'Celana Kulot Linen High-Waist Rara',
+        category: 'Celana & Rok',
+        fabric: 'Linen Rami Blend',
+        cutting: 'Wide-Leg High Waist',
+        price: 239000,
+        originalPrice: 279000,
+        stockStatus: 'Ready Stock',
+        stockNote: 'Tersisa 16 pcs',
+        newestOrder: 15,
+        sizes: ['S', 'M', 'L', 'XL'],
+        colors: [
+          { name: 'Broken White', hex: '#F4EFE6' },
+          { name: 'Hitam', hex: '#222222' },
+          { name: 'Khaki', hex: '#C2AF93' },
+        ],
+        image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80',
+        description: 'Celana kulot potongan high-waist dengan karet fleksibel di pinggang belakang dan resleting depan. Memberi siluet kaki lebih jenjang dengan kenyamanan maksimal.',
+        sizeGuideType: 'bottom',
+      },
+      {
+        id: 'p17',
+        code: 'RS-BTM-02',
+        name: 'Celana Chino Ankle Relaxed Nara',
+        category: 'Celana & Rok',
+        fabric: 'Katun Twill Stretch',
+        cutting: 'Tapered Ankle',
+        price: 249000,
+        originalPrice: null,
+        stockStatus: 'Ready Stock',
+        stockNote: 'Tersisa 19 pcs',
+        newestOrder: 10,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        colors: [
+          { name: 'Stone', hex: '#C7BEB0' },
+          { name: 'Navy', hex: '#233142' },
+          { name: 'Hitam', hex: '#1F1F1F' },
+        ],
+        image: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80',
+        description: 'Celana chino berbahan katun twill yang sedikit lentur sehingga leluasa untuk duduk dan bergerak aktif. Potongan ankle rapi, pas untuk sepatu kasual maupun loafers.',
+        sizeGuideType: 'bottom',
+      },
+      {
+        id: 'p18',
+        code: 'RS-BTM-03',
+        name: 'Rok Midi Lipit Plisket Halus',
+        category: 'Celana & Rok',
+        fabric: 'Poly-Rayon Pleated',
+        cutting: 'A-Line Elastic Waist',
+        price: 199000,
+        originalPrice: null,
+        stockStatus: 'Pre-Order',
+        stockNote: 'Estimasi PO 4–6 hari kerja',
+        newestOrder: 6,
+        sizes: ['All Size'],
+        colors: [
+          { name: 'Terracotta', hex: '#C2593F' },
+          { name: 'Espresso', hex: '#4E3B31' },
+          { name: 'Cream', hex: '#EAE1D2' },
+        ],
+        image: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80',
+        description: 'Rok midi plisket dengan lipatan presisi yang tidak mudah hilang saat dicuci. Pinggang full karet lembut dan furing dalam yang nyaman.',
+        sizeGuideType: 'bottom',
+      },
+    ];
+
+    const CATEGORIES = ['Semua', 'Kemeja', 'Kaos', 'Dress', 'Outerwear', 'Celana & Rok'];
+
+    // =========================================================================
+    // 4. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      search: '',
+      category: 'Semua',
+      size: 'ALL',
+      stock: 'ALL',
+      promoOnly: false,
+      sort: 'newest',
+      // Per-card quick selection memory so user can click swatch/size directly on card
+      cardSelections: {},
+      // Active modal state
+      activeModalProductId: null,
+      modalSelectedColor: null,
+      modalSelectedSize: null,
+      modalQty: 1,
+      // Shopping cart persisted in localStorage
+      cart: loadCartFromStorage(),
+    };
+
+    // Initialize default color & size selection for each product card
+    PRODUCTS.forEach((p) => {
+      state.cardSelections[p.id] = {
+        color: p.colors[0].name,
+        size: p.sizes[0],
+      };
+    });
+
+    // =========================================================================
+    // 5. HELPERS (Formatting, Fallback Garment Illustration, Storage)
+    // =========================================================================
+    function formatRupiah(amount) {
+      return 'Rp ' + Number(amount).toLocaleString('id-ID');
+    }
+
+    function getDiscountPercent(price, originalPrice) {
+      if (!originalPrice || originalPrice <= price) return 0;
+      return Math.round(((originalPrice - price) / originalPrice) * 100);
+    }
+
+    function getStockBadgeClasses(status) {
+      if (status === 'Ready Stock') {
+        return 'bg-emerald-50/95 text-emerald-800 border-emerald-200';
+      }
+      if (status === 'Stok Menipis') {
+        return 'bg-amber-50/95 text-amber-800 border-amber-200';
+      }
+      return 'bg-navy-soft/95 text-navy border-slate-200';
+    }
+
+    function getStockDotClass(status) {
+      if (status === 'Ready Stock') return 'bg-emerald-500';
+      if (status === 'Stok Menipis') return 'bg-amber-500';
+      return 'bg-navy';
+    }
+
+    // Graceful SVG editorial fallback if external image cannot load (e.g., offline demo)
+    function createFallbackImage(product) {
+      const accent = product.colors[0]?.hex || '#C2593F';
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+          <rect width="600" height="750" fill="#F3EFE9"/>
+          <circle cx="300" cy="310" r="145" fill="${accent}" opacity="0.18"/>
+          <path d="M225 215 L268 195 Q300 220 332 195 L375 215 L415 280 L372 308 L355 275 L355 460 L245 460 L245 275 L228 308 L185 280 Z"
+                fill="${accent}" stroke="#1F1D1A" stroke-opacity="0.18" stroke-width="4" stroke-linejoin="round"/>
+          <text x="300" y="545" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#1F1D1A">${product.category}</text>
+          <text x="300" y="580" text-anchor="middle" font-family="monospace" font-size="18" fill="#6B655E">${product.code}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function handleImageError(imgEl, productId) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = 'true';
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (product) {
+        imgEl.src = createFallbackImage(product);
+      }
+    }
+
+    function loadCartFromStorage() {
+      try {
+        const raw = localStorage.getItem('ruang_sandang_cart_v1');
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem('ruang_sandang_cart_v1', JSON.stringify(state.cart));
+      } catch {
+        // Ignore storage quota / privacy mode errors
+      }
+    }
+
+    // =========================================================================
+    // 6. FILTERING & SORTING ENGINE
+    // =========================================================================
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter((p) => {
+        // Category filter
+        if (state.category !== 'Semua' && p.category !== state.category) {
+          return false;
+        }
+        // Size filter
+        if (state.size !== 'ALL' && !p.sizes.includes(state.size)) {
+          return false;
+        }
+        // Stock filter
+        if (state.stock !== 'ALL' && p.stockStatus !== state.stock) {
+          return false;
+        }
+        // Promo toggle
+        if (state.promoOnly && !p.originalPrice) {
+          return false;
+        }
+        // Search query (name, code, category, fabric, cutting, colors)
+        if (q) {
+          const colorNames = p.colors.map((c) => c.name).join(' ');
+          const haystack = `${p.name} ${p.code} ${p.category} ${p.fabric} ${p.cutting} ${colorNames}`.toLowerCase();
+          if (!haystack.includes(q)) {
+            return false;
+          }
+        }
+        return true;
+      });
+
+      // Sorting
+      const sorted = [...filtered];
+      if (state.sort === 'newest') {
+        sorted.sort((a, b) => b.newestOrder - a.newestOrder);
+      } else if (state.sort === 'price-asc') {
+        sorted.sort((a, b) => a.price - b.price);
+      } else if (state.sort === 'price-desc') {
+        sorted.sort((a, b) => b.price - a.price);
+      } else if (state.sort === 'name-asc') {
+        sorted.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+      }
+
+      return sorted;
+    }
+
+    function hasActiveFilters() {
+      return (
+        state.search.trim() !== '' ||
+        state.category !== 'Semua' ||
+        state.size !== 'ALL' ||
+        state.stock !== 'ALL' ||
+        state.promoOnly ||
+        state.sort !== 'newest'
+      );
+    }
+
+    // =========================================================================
+    // 7. RENDER FUNCTIONS
+    // =========================================================================
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const count = cat === 'Semua'
+          ? PRODUCTS.length
+          : PRODUCTS.filter((p) => p.category === cat).length;
+        const isActive = state.category === cat;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            data-category="${cat}"
+            class="category-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition border ${
+              isActive
+                ? 'bg-ink text-white border-ink shadow-sm'
+                : 'bg-canvas text-inkMuted border-stoneBorder hover:border-ink/40 hover:text-ink'
+            }"
+          >
+            <span>${cat}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full ${
+              isActive ? 'bg-white/20 text-white' : 'bg-stoneSoft text-inkMuted'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.category-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.category;
+          renderAll();
+        });
+      });
+    }
+
+    function renderProductGrid() {
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-state');
+      const summary = document.getElementById('results-summary');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      const items = getFilteredProducts();
+
+      // Update summary & reset button visibility
+      const filterDesc = [];
+      if (state.category !== 'Semua') filterDesc.push(state.category);
+      if (state.size !== 'ALL') filterDesc.push(`Ukuran ${state.size}`);
+      if (state.stock !== 'ALL') filterDesc.push(state.stock);
+      if (state.promoOnly) filterDesc.push('Promo');
+      if (state.search.trim()) filterDesc.push(`"${state.search.trim()}"`);
+
+      summary.textContent = filterDesc.length
+        ? `Menampilkan ${items.length} dari ${PRODUCTS.length} produk · Filter: ${filterDesc.join(', ')}`
+        : `Menampilkan seluruh ${items.length} produk baju`;
+
+      resetBtn.classList.toggle('hidden', !hasActiveFilters());
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = items.map((product) => {
+        const discount = getDiscountPercent(product.price, product.originalPrice);
+        const sel = state.cardSelections[product.id];
+        const stockClass = getStockBadgeClasses(product.stockStatus);
+        const dotClass = getStockDotClass(product.stockStatus);
+
+        const colorSwatchesHTML = product.colors.map((c) => {
+          const isSelected = sel.color === c.name;
+          return `
+            <button
+              type="button"
+              title="${c.name}"
+              aria-label="Pilih warna ${c.name}"
+              data-action="select-card-color"
+              data-id="${product.id}"
+              data-color="${c.name}"
+              class="w-5 h-5 rounded-full border transition-transform ${
+                isSelected
+                  ? 'ring-2 ring-offset-1 ring-terracotta scale-110 border-black/20'
+                  : 'border-black/15 hover:scale-110'
+              }"
+              style="background-color: ${c.hex};"
+            ></button>
+          `;
+        }).join('');
+
+        const sizePillsHTML = product.sizes.map((sz) => {
+          const isSelected = sel.size === sz;
+          return `
+            <button
+              type="button"
+              data-action="select-card-size"
+              data-id="${product.id}"
+              data-size="${sz}"
+              class="px-2 py-0.5 text-[11px] font-semibold rounded-md border transition ${
+                isSelected
+                  ? 'bg-ink text-white border-ink'
+                  : 'bg-canvas text-inkMuted border-stoneBorder hover:border-ink/50 hover:text-ink'
+              }"
+            >${sz}</button>
+          `;
+        }).join('');
+
+        return `
+          <article class="product-card group bg-white border border-stoneBorder rounded-2xl overflow-hidden flex flex-col shadow-card hover:shadow-cardHover transition-all duration-300">
+            <!-- Image Container -->
+            <div
+              class="relative aspect-[4/5] bg-stoneSoft overflow-hidden cursor-pointer"
+              data-action="open-detail"
+              data-id="${product.id}"
+            >
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                onerror="handleImageError(this, '${product.id}')"
+                class="product-img w-full h-full object-cover transition-transform duration-500"
+              />
+
+              <!-- Top Badges -->
+              <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border backdrop-blur-sm ${stockClass}">
+                  <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>
+                  ${product.stockStatus}
+                </span>
+
+                ${discount > 0 ? `
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-terracotta text-white shadow-sm">
+                    -${discount}%
+                  </span>
+                ` : ''}
+              </div>
+
+              <!-- Subtle Quick-View Pill on Desktop Hover -->
+              <div class="hidden sm:flex absolute inset-x-3 bottom-3 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 justify-center pointer-events-none">
+                <span class="px-3 py-1.5 rounded-full bg-white/95 text-ink text-xs font-semibold shadow-sm border border-stoneBorder inline-flex items-center gap-1.5">
+                  <i data-lucide="eye" class="w-3.5 h-3.5 text-terracotta"></i>
+                  Lihat Detail &amp; Ukuran
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-2.5">
+                <!-- Category & Fabric -->
+                <div class="flex items-center justify-between gap-2 text-[11px] text-inkMuted">
+                  <span class="font-semibold text-terracotta truncate">${product.category}</span>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-stoneSoft text-inkMuted shrink-0">${product.code}</span>
+                </div>
+
+                <!-- Product Title -->
+                <div>
+                  <h3
+                    data-action="open-detail"
+                    data-id="${product.id}"
+                    class="text-[15px] font-bold text-ink leading-snug line-clamp-2 cursor-pointer hover:text-terracotta transition-colors"
+                  >
+                    ${product.name}
+                  </h3>
+                  <p class="mt-1 text-xs text-inkMuted flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-3.5 h-3.5 text-inkMuted/75 shrink-0"></i>
+                    <span class="truncate">${product.fabric} · ${product.cutting}</span>
+                  </p>
+                </div>
+
+                <!-- Color Swatches -->
+                <div class="pt-0.5">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[11px] text-inkMuted">Warna: <strong class="text-ink font-medium">${sel.color}</strong></span>
+                  </div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    ${colorSwatchesHTML}
+                  </div>
+                </div>
+
+                <!-- Available Sizes -->
+                <div>
+                  <span class="block text-[11px] text-inkMuted mb-1.5">Ukuran tersedia:</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${sizePillsHTML}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Price & Action Buttons -->
+              <div class="pt-3 border-t border-stoneBorder/70 space-y-3">
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="text-base font-bold text-ink">${formatRupiah(product.price)}</span>
+                  ${product.originalPrice ? `
+                    <span class="text-xs text-inkMuted line-through">${formatRupiah(product.originalPrice)}</span>
+                  ` : ''}
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-action="open-detail"
+                    data-id="${product.id}"
+                    class="shrink-0 inline-flex items-center justify-center px-3 py-2.5 rounded-xl border border-stoneBorder bg-canvas text-ink text-xs font-semibold hover:border-ink hover:bg-white transition"
+                  >
+                    Detail
+                  </button>
+                  <button
+                    type="button"
+                    data-action="quick-add"
+                    data-id="${product.id}"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-semibold transition shadow-sm whitespace-nowrap"
+                  >
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Tambah Keranjang</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function syncPromoToggleUI() {
+      const btn = document.getElementById('promo-only-toggle');
+      btn.setAttribute('aria-pressed', String(state.promoOnly));
+      if (state.promoOnly) {
+        btn.classList.remove('bg-stoneSoft/70', 'border-stoneBorder', 'text-ink');
+        btn.classList.add('bg-terracotta-soft', 'border-terracotta', 'text-terracotta');
+      } else {
+        btn.classList.add('bg-stoneSoft/70', 'border-stoneBorder', 'text-ink');
+        btn.classList.remove('bg-terracotta-soft', 'border-terracotta', 'text-terracotta');
+      }
+    }
+
+    function renderAll() {
+      renderCategoryTabs();
+      syncPromoToggleUI();
+      renderProductGrid();
+    }
+
+    // =========================================================================
+    // 8. MODAL DETAIL PRODUK
+    // =========================================================================
+    function openProductModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const cardSel = state.cardSelections[productId];
+      state.activeModalProductId = productId;
+      state.modalSelectedColor = cardSel?.color || product.colors[0].name;
+      state.modalSelectedSize = cardSel?.size || product.sizes[0];
+      state.modalQty = 1;
+
+      const modal = document.getElementById('product-modal');
+      const img = document.getElementById('modal-image');
+      img.dataset.fallbackApplied = '';
+      img.src = product.image;
+      img.alt = product.name;
+      img.onerror = () => handleImageError(img, product.id);
+
+      // Badges on modal photo
+      const discount = getDiscountPercent(product.price, product.originalPrice);
+      const stockClass = getStockBadgeClasses(product.stockStatus);
+      const dotClass = getStockDotClass(product.stockStatus);
+      document.getElementById('modal-badges').innerHTML = `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border backdrop-blur-sm ${stockClass}">
+          <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>
+          ${product.stockStatus}
+        </span>
+        ${discount > 0 ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-terracotta text-white">Hemat ${discount}%</span>` : ''}
+      `;
+
+      // Metadata & text
+      document.getElementById('modal-category').textContent = product.category;
+      document.getElementById('modal-code').textContent = product.code;
+
+      const stockInfoEl = document.getElementById('modal-stock-info');
+      stockInfoEl.textContent = product.stockNote;
+      stockInfoEl.className = 'font-semibold ' + (
+        product.stockStatus === 'Ready Stock' ? 'text-emerald-700' :
+        product.stockStatus === 'Stok Menipis' ? 'text-amber-700' : 'text-navy'
+      );
+
+      document.getElementById('modal-product-title').textContent = product.name;
+      document.getElementById('modal-price').textContent = formatRupiah(product.price);
+
+      const origEl = document.getElementById('modal-original-price');
+      const savingsEl = document.getElementById('modal-savings-badge');
+      if (product.originalPrice) {
+        origEl.textContent = formatRupiah(product.originalPrice);
+        origEl.classList.remove('hidden');
+        savingsEl.textContent = `Hemat ${formatRupiah(product.originalPrice - product.price)}`;
+        savingsEl.classList.remove('hidden');
+      } else {
+        origEl.classList.add('hidden');
+        savingsEl.classList.add('hidden');
+      }
+
+      document.getElementById('modal-fabric').textContent = product.fabric;
+      document.getElementById('modal-cutting').textContent = product.cutting;
+      document.getElementById('modal-description').textContent = product.description;
+      document.getElementById('modal-qty-value').textContent = '1';
+
+      // Populate modal size chart (hidden by default)
+      const chartBox = document.getElementById('modal-sizechart-box');
+      chartBox.classList.add('hidden');
+      const chartData = SIZE_CHARTS[product.sizeGuideType] || SIZE_CHARTS.top;
+      document.getElementById('modal-sizechart-title').textContent = chartData.title;
+      document.getElementById('modal-sizechart-head').innerHTML = `
+        <tr>${chartData.headers.map((h) => `<th class="py-1.5 pr-3 font-semibold">${h}</th>`).join('')}</tr>
+      `;
+      document.getElementById('modal-sizechart-body').innerHTML = chartData.rows
+        .map((row) => `<tr>${row.map((cell, idx) => `<td class="py-1.5 pr-3 ${idx === 0 ? 'font-semibold' : ''}">${cell}</td>`).join('')}</tr>`)
+        .join('');
+
+      renderModalVariants(product);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      lucide.createIcons();
+    }
+
+    function renderModalVariants(product) {
+      // Colors
+      document.getElementById('modal-selected-color-label').textContent = state.modalSelectedColor;
+      const colorContainer = document.getElementById('modal-color-options');
+      colorContainer.innerHTML = product.colors.map((c) => {
+        const active = state.modalSelectedColor === c.name;
+        return `
+          <button
+            type="button"
+            data-modal-color="${c.name}"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition ${
+              active
+                ? 'border-terracotta bg-terracotta-soft text-ink ring-1 ring-terracotta'
+                : 'border-stoneBorder bg-white text-inkMuted hover:border-ink/40 hover:text-ink'
+            }"
+          >
+            <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background-color: ${c.hex};"></span>
+            ${c.name}
+          </button>
+        `;
+      }).join('');
+
+      colorContainer.querySelectorAll('[data-modal-color]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.modalSelectedColor = btn.dataset.modalColor;
+          renderModalVariants(product);
+        });
+      });
+
+      // Sizes
+      const sizeContainer = document.getElementById('modal-size-options');
+      sizeContainer.innerHTML = product.sizes.map((sz) => {
+        const active = state.modalSelectedSize === sz;
+        return `
+          <button
+            type="button"
+            data-modal-size="${sz}"
+            class="min-w-[48px] px-3.5 py-2 rounded-xl border text-xs font-semibold transition ${
+              active
+                ? 'bg-ink text-white border-ink shadow-sm'
+                : 'bg-white text-ink border-stoneBorder hover:border-ink'
+            }"
+          >${sz}</button>
+        `;
+      }).join('');
+
+      sizeContainer.querySelectorAll('[data-modal-size]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.modalSelectedSize = btn.dataset.modalSize;
+          renderModalVariants(product);
+        });
+      });
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.activeModalProductId = null;
+      unlockBodyIfNoOverlay();
+    }
+
+    // =========================================================================
+    // 9. KERANJANG BELANJA & CHECKOUT WHATSAPP
+    // =========================================================================
+    function addToCart(productId, size, color, qty = 1) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const variantKey = `${productId}__${size}__${color}`;
+      const existing = state.cart.find((item) => item.key === variantKey);
+
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        const colorObj = product.colors.find((c) => c.name === color) || product.colors[0];
+        state.cart.push({
+          key: variantKey,
+          productId: product.id,
+          code: product.code,
+          name: product.name,
+          price: product.price,
+          originalPrice: product.originalPrice,
+          image: product.image,
+          size,
+          color: colorObj.name,
+          colorHex: colorObj.hex,
+          qty,
+        });
+      }
+
+      saveCartToStorage();
+      renderCart(true);
+      showToast(
+        `<strong>${product.name}</strong> (${color}, ${size}) ditambahkan ke keranjang.`,
+        true
+      );
+    }
+
+    function updateCartQty(variantKey, delta) {
+      const item = state.cart.find((i) => i.key === variantKey);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter((i) => i.key !== variantKey);
+      }
+
+      saveCartToStorage();
+      renderCart(false);
+    }
+
+    function removeFromCart(variantKey) {
+      state.cart = state.cart.filter((i) => i.key !== variantKey);
+      saveCartToStorage();
+      renderCart(false);
+    }
+
+    function clearCart() {
+      state.cart = [];
+      saveCartToStorage();
+      renderCart(false);
+      showToast('Keranjang belanja dikosongkan.', false);
+    }
+
+    function renderCart(animateBadge = false) {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const totalSavings = state.cart.reduce((sum, item) => {
+        if (item.originalPrice && item.originalPrice > item.price) {
+          return sum + (item.originalPrice - item.price) * item.qty;
+        }
+        return sum;
+      }, 0);
+
+      // Update header badge
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = totalQty;
+      if (animateBadge) {
+        badge.classList.remove('animate-badge-pop');
+        void badge.offsetWidth;
+        badge.classList.add('animate-badge-pop');
+      }
+
+      document.getElementById('cart-header-count').textContent = `${totalQty} item`;
+      document.getElementById('clear-cart-btn').classList.toggle('hidden', state.cart.length === 0);
+
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-stoneSoft flex items-center justify-center text-inkMuted mb-4">
+              <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-base font-bold text-ink">Keranjang masih kosong</h4>
+            <p class="text-sm text-inkMuted mt-1 max-w-xs">
+              Pilih baju favorit Anda dari katalog, tentukan warna &amp; ukuran, lalu lanjutkan pemesanan via WhatsApp.
+            </p>
+            <button
+              type="button"
+              id="cart-empty-shop-btn"
+              class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-hover transition"
+            >
+              Lihat Katalog Baju
+            </button>
+          </div>
+        `;
+        document.getElementById('cart-empty-shop-btn')?.addEventListener('click', () => {
+          closeCartDrawer();
+          document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+        });
+        lucide.createIcons();
+        return;
+      }
+
+      footer.classList.remove('hidden');
+
+      container.innerHTML = state.cart.map((item) => {
+        const lineSubtotal = item.price * item.qty;
+        return `
+          <div class="flex gap-3.5 p-3 rounded-2xl border border-stoneBorder bg-canvas/55">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              onerror="handleImageError(this, '${item.productId}')"
+              class="w-20 h-24 rounded-xl object-cover bg-stoneSoft shrink-0 border border-stoneBorder/70"
+            />
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-sm font-bold text-ink leading-snug line-clamp-2">${item.name}</h4>
+                  <button
+                    type="button"
+                    data-cart-remove="${item.key}"
+                    aria-label="Hapus ${item.name}"
+                    class="text-inkMuted hover:text-red-600 p-1 -mr-1 -mt-1 rounded-lg transition shrink-0"
+                  >
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <p class="text-[11px] font-mono text-inkMuted mt-0.5">${item.code}</p>
+
+                <!-- Selected Variant Pills -->
+                <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-stoneBorder text-[11px] font-medium text-ink">
+                    <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background-color: ${item.colorHex};"></span>
+                    ${item.color}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md bg-white border border-stoneBorder text-[11px] font-semibold text-ink">
+                    Uk. ${item.size}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Qty Stepper & Line Subtotal -->
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <div class="inline-flex items-center border border-stoneBorder rounded-full bg-white">
+                  <button
+                    type="button"
+                    data-cart-dec="${item.key}"
+                    aria-label="Kurangi jumlah"
+                    class="w-7 h-7 flex items-center justify-center text-ink hover:text-terracotta transition"
+                  >
+                    <i data-lucide="minus" class="w-3 h-3"></i>
+                  </button>
+                  <span class="w-7 text-center text-xs font-bold text-ink">${item.qty}</span>
+                  <button
+                    type="button"
+                    data-cart-inc="${item.key}"
+                    aria-label="Tambah jumlah"
+                    class="w-7 h-7 flex items-center justify-center text-ink hover:text-terracotta transition"
+                  >
+                    <i data-lucide="plus" class="w-3 h-3"></i>
+                  </button>
+                </div>
+
+                <div class="text-right">
+                  <span class="block text-sm font-bold text-ink">${formatRupiah(lineSubtotal)}</span>
+                  ${item.qty > 1 ? `<span class="block text-[10px] text-inkMuted">${formatRupiah(item.price)} / pcs</span>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Summary totals
+      const savingsRow = document.getElementById('cart-savings-row');
+      if (totalSavings > 0) {
+        savingsRow.classList.remove('hidden');
+        document.getElementById('cart-savings-amount').textContent = `- ${formatRupiah(totalSavings)}`;
+      } else {
+        savingsRow.classList.add('hidden');
+      }
+      document.getElementById('cart-total-price').textContent = formatRupiah(totalPrice);
+
+      lucide.createIcons();
+    }
+
+    function buildWhatsAppMessage() {
+      const customerName = document.getElementById('checkout-customer-name').value.trim();
+      const customerNote = document.getElementById('checkout-customer-note').value.trim();
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const lines = [
+        `Halo Admin *${STORE_CONFIG.name}*, saya ingin memesan produk berikut:`,
+        '',
+      ];
+
+      state.cart.forEach((item, idx) => {
+        lines.push(`${idx + 1}. *${item.name}* (${item.code})`);
+        lines.push(`   • Warna: ${item.color} | Ukuran: ${item.size}`);
+        lines.push(`   • Jumlah: ${item.qty} pcs × ${formatRupiah(item.price)} = *${formatRupiah(item.price * item.qty)}*`);
+      });
+
+      lines.push('');
+      lines.push(`Total Item: *${totalQty} pcs*`);
+      lines.push(`Total Estimasi: *${formatRupiah(totalPrice)}*`);
+
+      if (customerName) {
+        lines.push('');
+        lines.push(`Nama Pemesan: ${customerName}`);
+      }
+      if (customerNote) {
+        lines.push(`Catatan / Alamat: ${customerNote}`);
+      }
+
+      lines.push('');
+      lines.push('Mohon info ketersediaan stok dan estimasi ongkos kirimnya ya. Terima kasih!');
+
+      return lines.join('\n');
+    }
+
+    function openCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      const panel = document.getElementById('cart-panel');
+
+      drawer.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      const panel = document.getElementById('cart-panel');
+
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+
+      setTimeout(() => {
+        drawer.classList.add('hidden');
+        unlockBodyIfNoOverlay();
+      }, 280);
+    }
+
+    // =========================================================================
+    // 10. GLOBAL SIZE GUIDE MODAL & TOASTS
+    // =========================================================================
+    function openSizeGuideModal() {
+      const modal = document.getElementById('sizeguide-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      lucide.createIcons();
+    }
+
+    function closeSizeGuideModal() {
+      const modal = document.getElementById('sizeguide-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      unlockBodyIfNoOverlay();
+    }
+
+    function unlockBodyIfNoOverlay() {
+      const productOpen = !document.getElementById('product-modal').classList.contains('hidden');
+      const cartOpen = !document.getElementById('cart-drawer').classList.contains('hidden');
+      const sizeOpen = !document.getElementById('sizeguide-modal').classList.contains('hidden');
+      if (!productOpen && !cartOpen && !sizeOpen) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function showToast(htmlMessage, showCartAction = false) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className =
+        'pointer-events-auto flex items-center justify-between gap-3 bg-ink text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-xl border border-white/10 max-w-md transition-all duration-300 opacity-0 translate-y-2';
+
+      toast.innerHTML = `
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span class="leading-snug">${htmlMessage}</span>
+        </div>
+        ${showCartAction ? `
+          <button type="button" class="toast-open-cart shrink-0 text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-2">
+            Lihat Keranjang
+          </button>
+        ` : ''}
+      `;
+
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      toast.querySelector('.toast-open-cart')?.addEventListener('click', () => {
+        toast.remove();
+        openCartDrawer();
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 11. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    function syncSearchInputs(value) {
+      state.search = value;
+      const dInput = document.getElementById('search-input-desktop');
+      const mInput = document.getElementById('search-input-mobile');
+      if (dInput.value !== value) dInput.value = value;
+      if (mInput.value !== value) mInput.value = value;
+
+      const hasVal = value.trim().length > 0;
+      document.getElementById('search-clear-desktop').classList.toggle('hidden', !hasVal);
+      document.getElementById('search-clear-mobile').classList.toggle('hidden', !hasVal);
+
+      renderProductGrid();
+    }
+
+    function resetAllFilters() {
+      state.category = 'Semua';
+      state.size = 'ALL';
+      state.stock = 'ALL';
+      state.promoOnly = false;
+      state.sort = 'newest';
+      document.getElementById('size-filter').value = 'ALL';
+      document.getElementById('stock-filter').value = 'ALL';
+      document.getElementById('sort-select').value = 'newest';
+      syncSearchInputs('');
+      renderAll();
+    }
+
+    function initApp() {
+      // Inject Store Config text
+      document.getElementById('brand-name-header').textContent = STORE_CONFIG.name;
+      document.getElementById('brand-name-footer').textContent = STORE_CONFIG.name;
+      document.getElementById('store-address').textContent = STORE_CONFIG.address;
+      document.getElementById('store-hours').textContent = STORE_CONFIG.hours;
+      document.getElementById('store-phone').textContent = `WhatsApp Admin: ${STORE_CONFIG.whatsappDisplay}`;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      // Search inputs
+      document.getElementById('search-input-desktop').addEventListener('input', (e) => syncSearchInputs(e.target.value));
+      document.getElementById('search-input-mobile').addEventListener('input', (e) => syncSearchInputs(e.target.value));
+      document.getElementById('search-clear-desktop').addEventListener('click', () => syncSearchInputs(''));
+      document.getElementById('search-clear-mobile').addEventListener('click', () => syncSearchInputs(''));
+
+      // Filter & Sort selects
+      document.getElementById('size-filter').addEventListener('change', (e) => {
+        state.size = e.target.value;
+        renderProductGrid();
+      });
+      document.getElementById('stock-filter').addEventListener('change', (e) => {
+        state.stock = e.target.value;
+        renderProductGrid();
+      });
+      document.getElementById('sort-select').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderProductGrid();
+      });
+      document.getElementById('promo-only-toggle').addEventListener('click', () => {
+        state.promoOnly = !state.promoOnly;
+        syncPromoToggleUI();
+        renderProductGrid();
+      });
+
+      // Reset buttons
+      document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+
+      // Quick Promo shortcuts (Nav & Banner)
+      const jumpToPromo = () => {
+        state.category = 'Semua';
+        state.promoOnly = true;
+        renderAll();
+        document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+      };
+      document.getElementById('nav-promo-btn').addEventListener('click', jumpToPromo);
+      document.getElementById('banner-promo-btn').addEventListener('click', jumpToPromo);
+
+      // Global Size Guide triggers
+      document.getElementById('nav-sizeguide-btn').addEventListener('click', openSizeGuideModal);
+      document.getElementById('banner-sizeguide-btn').addEventListener('click', openSizeGuideModal);
+      document.getElementById('close-sizeguide-modal').addEventListener('click', closeSizeGuideModal);
+      document.getElementById('sizeguide-backdrop').addEventListener('click', closeSizeGuideModal);
+
+      // Delegated clicks inside Product Grid (Card swatches, size pills, Detail, Quick Add)
+      document.getElementById('product-grid').addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-action]');
+        if (!trigger) return;
+
+        const action = trigger.dataset.action;
+        const productId = trigger.dataset.id;
+
+        if (action === 'select-card-color') {
+          state.cardSelections[productId].color = trigger.dataset.color;
+          renderProductGrid();
+        } else if (action === 'select-card-size') {
+          state.cardSelections[productId].size = trigger.dataset.size;
+          renderProductGrid();
+        } else if (action === 'open-detail') {
+          openProductModal(productId);
+        } else if (action === 'quick-add') {
+          const sel = state.cardSelections[productId];
+          addToCart(productId, sel.size, sel.color, 1);
+        }
+      });
+
+      // Product Detail Modal controls
+      document.getElementById('close-product-modal').addEventListener('click', closeProductModal);
+      document.getElementById('product-modal-backdrop').addEventListener('click', closeProductModal);
+      document.getElementById('modal-toggle-sizechart').addEventListener('click', () => {
+        document.getElementById('modal-sizechart-box').classList.toggle('hidden');
+      });
+      document.getElementById('modal-qty-minus').addEventListener('click', () => {
+        if (state.modalQty > 1) {
+          state.modalQty -= 1;
+          document.getElementById('modal-qty-value').textContent = String(state.modalQty);
+        }
+      });
+      document.getElementById('modal-qty-plus').addEventListener('click', () => {
+        if (state.modalQty < 50) {
+          state.modalQty += 1;
+          document.getElementById('modal-qty-value').textContent = String(state.modalQty);
+        }
+      });
+      document.getElementById('modal-add-to-cart').addEventListener('click', () => {
+        if (!state.activeModalProductId) return;
+        // Sync selected variant back to card too
+        state.cardSelections[state.activeModalProductId] = {
+          color: state.modalSelectedColor,
+          size: state.modalSelectedSize,
+        };
+        addToCart(
+          state.activeModalProductId,
+          state.modalSelectedSize,
+          state.modalSelectedColor,
+          state.modalQty
+        );
+        closeProductModal();
+        renderProductGrid();
+      });
+
+      // Cart Drawer controls
+      document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+      document.getElementById('clear-cart-btn').addEventListener('click', clearCart);
+
+      // Delegated clicks inside Cart Items
+      document.getElementById('cart-items-container').addEventListener('click', (e) => {
+        const incBtn = e.target.closest('[data-cart-inc]');
+        const decBtn = e.target.closest('[data-cart-dec]');
+        const remBtn = e.target.closest('[data-cart-remove]');
+
+        if (incBtn) updateCartQty(incBtn.dataset.cartInc, 1);
+        else if (decBtn) updateCartQty(decBtn.dataset.cartDec, -1);
+        else if (remBtn) removeFromCart(remBtn.dataset.cartRemove);
+      });
+
+      // Checkout WhatsApp Button
+      document.getElementById('checkout-wa-btn').addEventListener('click', () => {
+        if (state.cart.length === 0) return;
+        const message = buildWhatsAppMessage();
+        const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      // Copy Order Format Button (great for testing/review without WA installed)
+      document.getElementById('copy-order-btn').addEventListener('click', async () => {
+        if (state.cart.length === 0) return;
+        const message = buildWhatsAppMessage();
+        try {
+          await navigator.clipboard.writeText(message);
+          showToast('Format pesanan WhatsApp berhasil disalin ke clipboard.', false);
+        } catch {
+          // Fallback textarea copy
+          const ta = document.createElement('textarea');
+          ta.value = message;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Format pesanan WhatsApp berhasil disalin.', false);
+        }
+      });
+
+      // Close active modals/drawer with Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (!document.getElementById('product-modal').classList.contains('hidden')) {
+          closeProductModal();
+        } else if (!document.getElementById('sizeguide-modal').classList.contains('hidden')) {
+          closeSizeGuideModal();
+        } else if (!document.getElementById('cart-drawer').classList.contains('hidden')) {
+          closeCartDrawer();
+        }
+      });
+
+      // Initial render
+      renderAll();
+      renderCart(false);
+      lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
